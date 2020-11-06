@@ -15,7 +15,7 @@ const reducer = (state: IUserState, action: IAction): IUserState => {
     const newState = { ...state };
     switch (action.type) {
         case UserActions.user:
-            newState.user = JSON.parse(action.payload);
+            newState.user = action.payload;
             newState.loginError = false;
             break;
         case UserActions.loginError:

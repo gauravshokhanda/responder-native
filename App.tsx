@@ -14,6 +14,7 @@ import { Screens } from './src/types/nav.types';
 import { useUserState, UserProvider } from './src/contexts/user/user.context';
 import { LoginScreen } from './src/screens/login.screen';
 import { AppDataProvider } from './src/contexts/appdata/appdata.context';
+import { AppProvider } from './src/contexts/app/app.context';
 
 const App: React.FC = () => (
     <StyleProvider style={getTheme(material)}>
@@ -35,10 +36,12 @@ const AppComponents = () => {
                     <Route path={Screens.Login} exact component={userState.user ? () => <Redirect to={Screens.Home} /> : LoginScreen} />
                     <PrivateRoute path="/">
                         <AppDataProvider>
-                            <Switch>
-                                <Route path="/" exact component={() => <Redirect to={Screens.Home} />} />
-                                <Route path={Screens.Home} component={HomeScreen} />
-                            </Switch>
+                            <AppProvider>
+                                <Switch>
+                                    <Route path="/" exact component={() => <Redirect to={Screens.Home} />} />
+                                    <Route path={Screens.Home} component={HomeScreen} />
+                                </Switch>
+                            </AppProvider>
                         </AppDataProvider>
                     </PrivateRoute>
                 </Switch>

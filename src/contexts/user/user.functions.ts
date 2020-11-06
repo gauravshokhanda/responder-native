@@ -61,7 +61,7 @@ export const loginFromStorage: Middleware<IUserState, IAction> = (state, dispatc
         (async () => {
             const user = await AsyncStorage.getItem(StorageKeys.user);
             if (user) {
-                dispatch({ type: UserActions.user, payload: user });
+                dispatch({ type: UserActions.user, payload: JSON.parse(user) });
             }
         })();
     }
@@ -79,5 +79,5 @@ export const logout: Middleware<IUserState, IAction> = (state, dispatch) => (nex
             }
         })();
     }
-    next(action);
+    return next(action);
 };

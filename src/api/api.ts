@@ -34,15 +34,14 @@ import { REACT_APP_APIS } from '@env';
 import { Response } from '../types/api.types';
 import { userStateRef } from '../contexts/user/user.context';
 
-const createAxios = () => {
-    const api = axios.create({
-        baseURL: REACT_APP_APIS,
-        headers: {
-            'Content-type': 'application/json',
-        },
-    });
-    return api;
-};
+const working = {};
+
+const api = axios.create({
+    baseURL: REACT_APP_APIS,
+    headers: {
+        'Content-type': 'application/json',
+    },
+});
 
 const createReq = () => {
     return {
@@ -58,9 +57,8 @@ const createReq = () => {
 };
 
 async function runAxios<T extends Response<unknown>>(mode: string, req?: unknown & {}): Promise<Response<T>> {
-    const axs = createAxios();
     try {
-        const res: AxiosResponse<T> = await axs({ params: { mode }, method: 'POST', data: { ...createReq(), ...req } });
+        const res: AxiosResponse<T> = await api({ params: { mode }, method: 'POST', data: { ...createReq(), ...req } });
         if (res.status === 200 || res.status === 201) {
             return res.data;
         } else {

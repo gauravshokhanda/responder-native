@@ -2,10 +2,10 @@ import React, { useEffect } from 'react';
 import { useAppDataState, useAppDataDispatch } from '../../contexts/appdata/appdata.context';
 import { AppDataActions } from '../../contexts/appdata/appdata.types';
 import { LoadStep } from '../../contexts/store.types';
-import { Location } from '../../types/types';
-import { Picker } from '../controls/picker/picker.component';
+import { Feeling, Location } from '../../types/types';
+import { BasePickerOptions, Picker } from '../controls/picker/picker.component';
 
-export const LocationPicker = () => {
+export const LocationPicker: React.FC<BasePickerOptions<Location>> = (props) => {
     const appDataState = useAppDataState();
     const appDataDispatch = useAppDataDispatch();
 
@@ -24,6 +24,7 @@ export const LocationPicker = () => {
             optionOptions={{ getText: (o) => o.locationName }}
             // onSelect={onSelect}
             keyExtractor={(o) => o.locationID}
+            {...props}
         />
     );
 };

@@ -35,7 +35,6 @@ export const FeelingPicker: React.FC<BasePickerOptions<Feeling>> = (props) => {
 
 function PickerItem<Feeling>({ itemInfo, getText, ...props }: IPickerItem<Feeling>) {
     const item = itemInfo.item;
-    console.log(item);
     return (
         <ListItem button {...props} icon style={styles.item}>
             <Left>

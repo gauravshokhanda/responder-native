@@ -31,7 +31,7 @@ export function Picker<T>({ label, style, placeholder, onSelect, value, colorVar
     return (
         <>
             <ModalWrapper visible={open} onRequestClose={() => setOpen(false)}>
-                <PickerList value={val} onSelect={onChange} {...props} />
+                {open && <PickerList value={val} onSelect={onChange} {...props} />}
             </ModalWrapper>
             <View style={style}>
                 <Label style={[inputStyle.label, colorVariant === 'med' && inputStyle.medLabel]}>{label}</Label>

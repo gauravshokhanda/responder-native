@@ -16,11 +16,13 @@ export const ModalWrapper: React.FC<ModalProps> = ({ children, ...props }) => {
         <Modal animationType="slide" transparent {...props}>
             <View style={styles.shadow}>
                 <SafeAreaView style={styles.safe}>
-                    <View style={styles.container}>
-                        <Pressable style={styles.exit} onPress={props.onRequestClose}>
-                            <Icon type="EvilIcons" name="close" />
-                        </Pressable>
-                        {children}
+                    <View style={styles.spacer}>
+                        <View style={styles.container}>
+                            <Pressable style={styles.exit} onPress={props.onRequestClose}>
+                                <Icon type="EvilIcons" name="close" />
+                            </Pressable>
+                            {children}
+                        </View>
                     </View>
                 </SafeAreaView>
             </View>
@@ -37,15 +39,20 @@ const styles = StyleSheet.create({
     safe: {
         padding: 32,
     },
-    container: {
+    spacer: {
         width: '100%',
         height: '100%',
+        display: 'flex',
+        justifyContent: 'center',
+    },
+    container: {
+        backgroundColor: colors.white,
+        borderRadius: 21,
+        width: '100%',
         paddingTop: 32,
         paddingBottom: 32,
         paddingRight: 32,
         paddingLeft: 12,
-        backgroundColor: colors.white,
-        borderRadius: 21,
     },
     exit: {
         position: 'absolute',

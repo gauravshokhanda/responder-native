@@ -7,6 +7,7 @@ import { LoginReq } from '../types/api.types';
 import { useReducer } from 'react';
 import { useUserDispatch, useUserState } from '../contexts/user/user.context';
 import { UserActions } from '../contexts/user/usercontext.type';
+import { StyledButton } from '../components/controls/styledbuttons.component';
 
 interface ILoginScreen {}
 
@@ -28,9 +29,7 @@ export const LoginScreen: React.FC<ILoginScreen> = () => {
                     <TextField label="Username" style={[styles.input]} onChangeText={(val) => dispatch({ login: val })} />
                     <TextField label="Password" style={[styles.input, styles.space]} secureTextEntry onChangeText={(val) => dispatch({ password: val })} />
                     <Text style={[styles.errorText, styles.space]}>{userState.loginError ? 'There was a problem logging in.' : ''}</Text>
-                    <Button rounded bordered style={[styles.button, styles.space]} onPress={onLogin}>
-                        <Text style={styles.buttonText}>Login</Text>
-                    </Button>
+                    <StyledButton bordered style={styles.doubleSpace} onPress={onLogin} text="Login" />
                 </Form>
             </View>
         </Container>
@@ -57,17 +56,8 @@ const styles = StyleSheet.create({
     space: {
         marginTop: 24,
     },
-    button: {
+    doubleSpace: {
         marginTop: 48,
-        width: '80%',
-        alignSelf: 'center',
-        borderColor: colors.white,
-    },
-    buttonText: {
-        color: colors.white,
-        textAlign: 'center',
-        width: '100%',
-        fontSize: 20,
     },
     errorText: {
         color: colors.red,
